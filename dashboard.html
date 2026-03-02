@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block content %}
+<section class="dash-wrap">
+  <div class="container">
+    <div class="dash-head card">
+      <div>
+        <p class="eyebrow">Live Monitoring</p>
+        <h1>Clinical Dashboard</h1>
+        <p id="profile-name" class="active-profile">Profile: Loading...</p>
+      </div>
+      <div class="dash-head-right">
+        <div id="connection" class="dash-conn">Loading connection...</div>
+        <div class="report-actions">
+          <a class="btn btn-ghost" href="{{ url_for('report_csv') }}">Download CSV</a>
+          <a class="btn btn-primary" href="{{ url_for('report_pdf') }}">Download PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <article class="card video-card">
+        <img src="{{ url_for('video_feed') }}" alt="Live monitoring stream" />
+      </article>
+
+      <article class="card metric-card">
+        <div class="metric-title">Current Assessment</div>
+
+        <div class="metric-main">
+          <div class="metric-row">
+            <span>Posture</span>
+            <strong id="posture" class="metric-value">Unknown</strong>
+          </div>
+          <div class="metric-row">
+            <span>Status</span>
+            <strong id="status" class="metric-value status-pill state-ok">Correct</strong>
+          </div>
+          <div class="metric-row block">
+            <span>Risk Reason</span>
+            <strong id="reason" class="metric-value">No major risk detected</strong>
+          </div>
+          <div class="metric-row block">
+            <span>Medical Impact</span>
+            <strong id="impact" class="metric-value">Neutral posture</strong>
+          </div>
+        </div>
+
+        <div class="mini-metrics">
+          <div class="mini-item">
+            <span>Neck Deviation</span>
+            <strong id="neck">0 deg</strong>
+          </div>
+          <div class="mini-item">
+            <span>Spine Deviation</span>
+            <strong id="spine">0 deg</strong>
+          </div>
+          <div class="mini-item">
+            <span>Shoulder Diff</span>
+            <strong id="shoulder">0 px</strong>
+          </div>
+          <div class="mini-item">
+            <span>Immobile Time</span>
+            <strong id="immobile">0m 0s</strong>
+          </div>
+          <div class="mini-item">
+            <span>FPS</span>
+            <strong id="fps">0.0</strong>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="card analytics-card">
+      <div class="analytics-head">
+        <div class="event-title">Trend Analytics</div>
+        <select id="range-select" class="range-select">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-box">
+          <h3>Posture Distribution (min)</h3>
+          <canvas id="postureChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Risky Minutes</h3>
+          <canvas id="riskMinutesChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Nightly Risk Count</h3>
+          <canvas id="nightlyChart"></canvas>
+        </div>
+      </div>
+    </article>
+
+    <div class="event-grid">
+      <article class="card event-card">
+        <div class="event-title">Recent Risk Events</div>
+        <div id="events" class="event-list"></div>
+      </article>
+
+      <article class="card event-card">
+        <div class="event-title">Escalation Events</div>
+        <div id="escalations" class="event-list"></div>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

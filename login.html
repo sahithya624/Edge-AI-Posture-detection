@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="container">
+    <article class="card auth-card">
+      <p class="eyebrow">Secure Access</p>
+      <h1>Sign in</h1>
+      <p class="auth-sub">Use caregiver or admin credentials to access protected views.</p>
+
+      {% if error_message %}
+      <div class="error-banner">{{ error_message }}</div>
+      {% endif %}
+
+      <form method="post" class="form-grid">
+        <input type="hidden" name="next" value="{{ next_target }}" />
+        <div class="form-field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Login</button>
+      </form>
+      <p class="form-help">Default users are created from environment variables on first run.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

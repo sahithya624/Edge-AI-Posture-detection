@@ -1,0 +1,37 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "role": "admin",
+      "password_hash": "scrypt:32768:8:1$TCOBEpT2e65eKNmC$9a02e3558992997070d1aa3ec18562653ce4fe4e00c94978abd7de92358cc75a60906327234fa0c8a784135b95bb7d738a45688afacc98392058e9f7a1f04805"
+    },
+    {
+      "username": "caregiver",
+      "role": "caregiver",
+      "password_hash": "scrypt:32768:8:1$WDNhCCxfZlBUW507$f84ef37b38448b3e0d2903b7a99f272e9ecc618d74f1e0f710bdcb76b865fb86f0cccff6ded98935177b7ee80d7cad7f2d8d0bec8069970b6bded455cc8d8446"
+    }
+  ],
+  "profiles": [
+    {
+      "profile_id": "default",
+      "name": "Default Patient",
+      "neck_threshold_deg": 30.0,
+      "spine_threshold_deg": 20.0,
+      "shoulder_diff_threshold_px": 45.0,
+      "immobility_threshold_sec": 2700,
+      "alert_cooldown_sec": 300,
+      "escalation_persist_sec": 300
+    },
+    {
+      "profile_id": "sahithya",
+      "name": "Sahithya",
+      "neck_threshold_deg": 30.0,
+      "spine_threshold_deg": 20.0,
+      "shoulder_diff_threshold_px": 45.0,
+      "immobility_threshold_sec": 2700,
+      "alert_cooldown_sec": 300,
+      "escalation_persist_sec": 300
+    }
+  ],
+  "active_profile_id": "sahithya"
+}

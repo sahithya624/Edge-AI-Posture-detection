@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container card page-hero-card">
+    <p class="eyebrow">Features</p>
+    <h1>What you get in the live Edge AI dashboard.</h1>
+    <p class="lead">These are the exact runtime features and outputs available in your monitoring application.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container feature-list">
+    <article class="card feature-row">
+      <h3>Posture</h3>
+      <p>Real-time posture classification: Supine, Side Left, Side Right, and Prone.</p>
+    </article>
+    <article class="card feature-row">
+      <h3>Status</h3>
+      <p>Continuous posture state label shown as Correct or Risky.</p>
+    </article>
+    <article class="card feature-row">
+      <h3>Risk Reason</h3>
+      <p>Primary triggered rule (for example shoulder compression or spine deviation).</p>
+    </article>
+    <article class="card feature-row">
+      <h3>Medical Impact</h3>
+      <p>Clinical interpretation of the current risk for caregiver awareness.</p>
+    </article>
+    <article class="card feature-row">
+      <h3>Neck / Spine / Shoulder Metrics</h3>
+      <p>Live values for neck deviation, spine deviation, and shoulder difference.</p>
+    </article>
+    <article class="card feature-row">
+      <h3>Immobile Time + FPS</h3>
+      <p>Shows immobility duration and runtime FPS performance in real-time.</p>
+    </article>
+    <article class="card feature-row">
+      <h3>Live Stream + Event Timeline</h3>
+      <p>Camera feed, recent risk events, and Supabase sync status in one view.</p>
+    </article>
+    <article class="card feature-row">
+      <h3>API + Alerts</h3>
+      <p>Machine-readable status API and event-based Supabase alert sync with cooldown.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

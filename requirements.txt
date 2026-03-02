@@ -1,0 +1,7 @@
+﻿opencv-python>=4.9.0
+mediapipe>=0.10.14
+numpy>=1.26.0
+supabase>=2.7.4
+python-dotenv>=1.0.1
+flask>=3.0.0
+reportlab>=4.2.0

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="settings-wrap">
+  <div class="container">
+    <div class="page-hero-card card">
+      <p class="eyebrow">Admin Settings</p>
+      <h1>Patient Profiles and Thresholds</h1>
+      <p class="lead">Configure per-patient risk thresholds, alert cadence, and escalation persistence timing.</p>
+    </div>
+
+    <div class="settings-grid">
+      <article class="card settings-card">
+        <h3>Existing Profiles</h3>
+        <table class="profiles-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>ID</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for profile in profiles %}
+            <tr>
+              <td>{{ profile.name }}</td>
+              <td>{{ profile.profile_id }}</td>
+              <td class="{{ 'active' if profile.profile_id == active_profile_id else '' }}">
+                {{ "Active" if profile.profile_id == active_profile_id else "Inactive" }}
+              </td>
+              <td>
+                <form method="post">
+                  <input type="hidden" name="action" value="set_active" />
+                  <input type="hidden" name="profile_id" value="{{ profile.profile_id }}" />
+                  <button class="btn btn-ghost" type="submit">Set Active</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card settings-card">
+        <h3>Create or Update Profile</h3>
+        <form method="post" class="form-grid">
+          <input type="hidden" name="action" value="upsert_profile" />
+
+          <div class="form-field">
+            <label for="profile_id">Profile ID (optional)</label>
+            <input id="profile_id" name="profile_id" type="text" placeholder="leave empty to auto-generate" />
+          </div>
+
+          <div class="form-field">
+            <label for="name">Display Name</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+
+          <div class="form-field">
+            <label for="neck_threshold_deg">Neck Threshold (deg)</label>
+            <input id="neck_threshold_deg" name="neck_threshold_deg" type="number" min="1" step="1" value="30" required />
+          </div>
+
+          <div class="form-field">
+            <label for="spine_threshold_deg">Spine Threshold (deg)</label>
+            <input id="spine_threshold_deg" name="spine_threshold_deg" type="number" min="1" step="1" value="20" required />
+          </div>
+
+          <div class="form-field">
+            <label for="shoulder_diff_threshold_px">Shoulder Diff Threshold (px)</label>
+            <input id="shoulder_diff_threshold_px" name="shoulder_diff_threshold_px" type="number" min="1" step="1" value="45" required />
+          </div>
+
+          <div class="form-field">
+            <label for="immobility_threshold_sec">Immobility Threshold (sec)</label>
+            <input id="immobility_threshold_sec" name="immobility_threshold_sec" type="number" min="60" step="60" value="2700" required />
+          </div>
+
+          <div class="form-field">
+            <label for="alert_cooldown_sec">Alert Cooldown (sec)</label>
+            <input id="alert_cooldown_sec" name="alert_cooldown_sec" type="number" min="10" step="10" value="300" required />
+          </div>
+
+          <div class="form-field">
+            <label for="escalation_persist_sec">Escalation Persist Window (sec)</label>
+            <input id="escalation_persist_sec" name="escalation_persist_sec" type="number" min="60" step="60" value="300" required />
+          </div>
+
+          <div class="form-field">
+            <label for="set_active_after_save">Activation</label>
+            <select id="set_active_after_save" name="set_active_after_save">
+              <option value="1">Set as active after save</option>
+              <option value="0">Keep current active profile</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Save Profile</button>
+        </form>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

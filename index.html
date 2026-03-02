@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy card">
+      <p class="eyebrow">Healthcare Edge Intelligence</p>
+      <h1>Real-time bedside posture monitoring.</h1>
+      <p class="lead">
+        On-device AI. No cloud video upload. Instant risk visibility for caregivers.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Launch Live Dashboard</a>
+        <a href="{{ url_for('features') }}" class="btn btn-ghost">Explore Features</a>
+      </div>
+      <div class="mini-tags">
+        <span>On-device AI</span>
+        <span>No video upload</span>
+        <span>Realtime alerts</span>
+        <span>Supabase sync</span>
+      </div>
+    </div>
+    <div class="hero-panel card">
+      <h3>Quick Snapshot</h3>
+      <div class="snapshot-grid">
+        <article>
+          <h4>Live Monitoring</h4>
+          <p>Watch posture and risk in one dashboard.</p>
+        </article>
+        <article>
+          <h4>Risk Signals</h4>
+          <p>Detect neck, spine, shoulder, and immobility risks.</p>
+        </article>
+        <article>
+          <h4>API + Alerts</h4>
+          <p>Sync structured alerts and integrate via API.</p>
+        </article>
+      </div>
+      <a href="{{ url_for('dashboard') }}" class="inline-link">Open /dashboard</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Core Value</p>
+      <h2>Simple to launch. Ready to monitor.</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="card feature-box">
+        <h3>Private by default</h3>
+        <p>Video frames remain local on device.</p>
+      </article>
+      <article class="card feature-box">
+        <h3>Actionable signals</h3>
+        <p>Rule-based posture risk detection in real time.</p>
+      </article>
+      <article class="card feature-box">
+        <h3>Production dashboard</h3>
+        <p>Live stream, metrics, status, and event history.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Dashboard Features</p>
+      <h2>Live outputs available in monitoring view.</h2>
+    </div>
+    <div class="metric-grid">
+      <article class="card metric-pill"><h3>Posture</h3><p>Supine, Side Left, Side Right, Prone</p></article>
+      <article class="card metric-pill"><h3>Status</h3><p>Correct or Risky state</p></article>
+      <article class="card metric-pill"><h3>Risk Reason</h3><p>Triggered risk rule summary</p></article>
+      <article class="card metric-pill"><h3>Medical Impact</h3><p>Clinical impact interpretation</p></article>
+      <article class="card metric-pill"><h3>Neck Deviation</h3><p>Live neck angle metric</p></article>
+      <article class="card metric-pill"><h3>Spine Deviation</h3><p>Live spine alignment metric</p></article>
+      <article class="card metric-pill"><h3>Shoulder Diff</h3><p>Compression indicator in pixels</p></article>
+      <article class="card metric-pill"><h3>Immobile Time</h3><p>Continuous stillness duration</p></article>
+      <article class="card metric-pill"><h3>FPS</h3><p>Realtime performance monitor</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-accent">
+  <div class="container cta-band">
+    <div>
+      <p class="eyebrow">Start Monitoring</p>
+      <h2>Launch your live dashboard now.</h2>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+  </div>
+</section>
+{% endblock %}

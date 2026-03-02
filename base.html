@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ page_title }}</title>
+  <meta name="description" content="Edge-AI Smart Bed platform for real-time posture monitoring and clinical risk analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{{ body_class if body_class else '' }}">
+  <div class="site-bg"></div>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a href="{{ url_for('landing') }}" class="brand">
+        <span class="brand-mark"></span>
+        <span>Edge AI</span>
+      </a>
+      <nav class="site-nav">
+        <a class="{{ 'active' if active_page == 'home' else '' }}" href="{{ url_for('landing') }}">Home</a>
+        <a class="{{ 'active' if active_page == 'features' else '' }}" href="{{ url_for('features') }}">Features</a>
+        <a class="{{ 'active' if active_page == 'about' else '' }}" href="{{ url_for('about') }}">About</a>
+        {% if is_authenticated %}
+        <a class="{{ 'active' if active_page == 'dashboard' else '' }} nav-cta" href="{{ url_for('dashboard') }}">Dashboard</a>
+        {% if is_admin %}
+        <a class="{{ 'active' if active_page == 'settings' else '' }}" href="{{ url_for('settings') }}">Settings</a>
+        {% endif %}
+        <span class="nav-user">{{ current_user.username }} ({{ current_user.role }})</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+        <a class="{{ 'active' if active_page == 'login' else '' }} nav-cta" href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Edge AI</div>
+        <div class="footer-copy">Clinical posture intelligence platform for bedside monitoring.</div>
+      </div>
+      <div class="footer-meta">Copyright {{ current_year }} Edge AI</div>
+    </div>
+  </footer>
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
